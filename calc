@@ -1,0 +1,160 @@
+import streamlit as st
+
+st.set_page_config(page_title="Kalkulator malaz", page_icon="🧮", layout="centered")
+
+st.markdown("""
+    <style>
+        body {
+            background-color: #0e0e0e;
+        }
+        .main {
+            background-color: #0e0e0e !important;
+        }
+        .block-container {
+            padding-top: 30px;
+        }
+        h1, h2, h3, h4, h5 {
+            color: white !important;
+        }
+        label, .stMarkdown, .stSelectbox label, .stNumberInput label {
+            color: white !important;
+        }
+        .calc-section {
+            background: #111;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 0 15px rgba(255,255,255,0.05);
+            margin-bottom: 30px;
+            border: 1px solid #222;
+        }
+        .result-box {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 26px;
+            font-weight: bold;
+            color: black;
+            text-align: center;
+            margin-top: 15px;
+        }
+        .stButton>button {
+            background-color: white;
+            color: black;
+            border-radius: 12px;
+            border: none;
+            padding: 10px 25px;
+            font-size: 18px;
+            transition: 0.2s;
+        }
+        .stButton>button:hover {
+            background-color: #d5d5d5;
+        }
+    </style>
+""", unsafe_allow_html=True)
+
+st.markdown("<h1 style='text-align:center;'>Kalkulator malaz</h1>", unsafe_allow_html=True)
+
+with st.container():
+    st.markdown("<div class='calc-section'>", unsafe_allow_html=True)
+    st.subheader(" Kalkulator Dasar")
+
+    num1 = st.number_input("Masukkan angka pertama:", value=0.0)
+    num2 = st.number_input("Masukkan angka kedua:", value=0.0)
+
+    operasi = st.selectbox(
+        "Pilih operasi:",
+        ["Tambah (+)", "Kurang (-)", "Kali (×)", "Bagi (÷)"]
+    )
+
+    if st.button("Hitung Operasi Dasar"):
+        if operasi == "Tambah (+)":
+            result = num1 + num2
+        elif operasi == "Kurang (-)":
+            result = num1 - num2
+        elif operasi == "Kali (×)":
+            result = num1 * num2
+        elif operasi == "Bagi (÷)":
+            result = "Error: Tidak bisa membagi nol!" if num2 == 0 else num1 / num2
+        st.markdown(f"<div class='result-box'>{result}</div>", unsafe_allow_html=True)
+
+    st.markdown("</div>", unsafe_allow_html=True)
+
+st.markdown("<div class='calc-section'>", unsafe_allow_html=True)
+st.subheader(" Segitiga")
+
+segitiga_opsi = st.selectbox(
+    "Pilih hitungan segitiga:",
+    ["Luas", "Keliling", "Volume Prisma"]
+)
+
+if segitiga_opsi == "Luas":
+    alas = st.number_input("Alas:", min_value=0.0)
+    tinggi = st.number_input("Tinggi:", min_value=0.0)
+    if st.button("Hitung Luas Segitiga"):
+        st.markdown(f"<div class='result-box'>{0.5 * alas * tinggi}</div>", unsafe_allow_html=True)
+
+elif segitiga_opsi == "Keliling":
+    a = st.number_input("Sisi A:", min_value=0.0)
+    b = st.number_input("Sisi B:", min_value=0.0)
+    c = st.number_input("Sisi C:", min_value=0.0)
+    if st.button("Hitung Keliling Segitiga"):
+        st.markdown(f"<div class='result-box'>{a + b + c}</div>", unsafe_allow_html=True)
+
+elif segitiga_opsi == "Volume Prisma":
+    alas = st.number_input("Alas segitiga:")
+    tinggi_sgt = st.number_input("Tinggi segitiga:")
+    tinggi_p = st.number_input("Tinggi prisma:")
+    if st.button("Hitung Volume Prisma"):
+        vol = 0.5 * alas * tinggi_sgt * tinggi_p
+        st.markdown(f"<div class='result-box'>{vol}</div>", unsafe_allow_html=True)
+
+
+st.subheader("Persegi, Persegi Panjang, Lingkaran")
+
+opsi_bangun = st.selectbox(
+    "Pilih bangun:",
+    ["Persegi", "Persegi Panjang", "Lingkaran"]
+)
+
+if opsi_bangun == "Persegi":
+    sisi = st.number_input("Sisi:", min_value=0.0)
+    jenis = st.selectbox("Jenis hitungan:", ["Luas", "Keliling"])
+    if st.button("Hitung Persegi"):
+        if jenis == "Luas":
+            st.markdown(f"<div class='result-box'>{sisi * sisi}</div>", unsafe_allow_html=True)
+        else:
+            st.markdown(f"<div class='result-box'>{4 * sisi}</div>", unsafe_allow_html=True)
+
+elif opsi_bangun == "Persegi Panjang":
+    p = st.number_input("Panjang:", min_value=0.0)
+    l = st.number_input("Lebar:", min_value=0.0)
+    jenis = st.selectbox("Jenis hitungan:", ["Luas", "Keliling"])
+    if st.button("Hitung Persegi Panjang"):
+        if jenis == "Luas":
+            st.markdown(f"<div class='result-box'>{p * l}</div>", unsafe_allow_html=True)
+        else:
+            st.markdown(f"<div class='result-box'>{2 * (p + l)}</div>", unsafe_allow_html=True)
+
+elif opsi_bangun == "Lingkaran":
+    r = st.number_input("Jari jari:", min_value=0.0)
+    jenis = st.selectbox("Jenis hitungan:", ["Luas", "Keliling"])
+    phi = 3.14159
+    if st.button("Hitung Lingkaran"):
+        if jenis == "Luas":
+            st.markdown(f"<div class='result-box'>{phi * r * r}</div>", unsafe_allow_html=True)
+        else:
+            st.markdown(f"<div class='result-box'>{2 * phi * r}</div>", unsafe_allow_html=True)
+
+st.markdown("</div>", unsafe_allow_html=True)
+
+st.markdown("<div class='calc-section'>", unsafe_allow_html=True)
+st.subheader(" Konversi Dollar ke Rupiah")
+
+usd = st.number_input("Jumlah USD:", min_value=0.0)
+kurs = st.number_input("Kurs USD ke IDR:", min_value=0.0, value=16000.0)
+
+if st.button("Konversi USD → IDR"):
+    hasil = usd * kurs
+    st.markdown(f"<div class='result-box'>Rp {hasil:,.0f}</div>", unsafe_allow_html=True)
+
+st.markdown("</div>", unsafe_allow_html=True)
